@@ -1,0 +1,155 @@
+<!DOCTYPE html><html lang="fa" dir="rtl"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Countable & Uncountable | بازی ملیسا</title> <style> @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;700;800;900&display=swap');
+:root{--pink:#f04f9b;--deep:#a82b70;--light:#fff0f7;--gold:#ffc83d;--ink:#51223e}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font-family:Vazirmatn,Tahoma,sans-serif;color:var(--ink);background:radial-gradient(circle at 15% 15%,#fff 0 4%,transparent 4.2%),radial-gradient(circle at 85% 20%,#ffe0ef 0 5%,transparent 5.2%),linear-gradient(135deg,#ffe8f3,#fff7fb 48%,#fbd9eb);overflow-x:hidden}
+body:before{content:"✿  ❀  ✿  ❀  ✿  ❀  ✿";position:fixed;inset:10px;pointer-events:none;border:3px dotted #f4a4c9;border-radius:25px;color:#e98ab8;letter-spacing:18px;font-size:19px;padding:12px;opacity:.55;z-index:-1}
+.wrap{width:min(900px,94%);margin:24px auto;padding:20px}
+.panel{background:#ffffffdc;border:2px solid #ffd0e5;border-radius:28px;box-shadow:0 16px 45px #b8447b22;padding:clamp(18px,4vw,34px);position:relative;overflow:hidden}
+h1{font-size:clamp(27px,5vw,44px);color:var(--deep);margin:8px 0}
+h2{color:var(--deep);margin:8px 0 14px}
+p{line-height:1.9}
+.sub{color:#9b5277;font-weight:700}
+button{font:inherit;border:0;cursor:pointer;border-radius:16px;padding:12px 22px;font-weight:800;transition:.18s}
+button:hover{transform:translateY(-2px);filter:brightness(1.04)}
+.primary{background:linear-gradient(135deg,#f65ca7,#bd347d);color:white;box-shadow:0 7px 0 #98265f}
+.secondary{background:#fff0f7;color:#a82b70;border:1px solid #f4b2d1}
+.topline{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+.pill{background:#fff0f7;border:1px solid #f5bad5;border-radius:99px;padding:8px 14px;font-weight:800}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.stat{background:#fff4f9;border:1px solid #f8c6dc;border-radius:17px;padding:10px;text-align:center}
+.stat strong{display:block;font-size:23px;color:#b72e77}
+.timerbox{margin:16px 0}
+.timer{font-size:42px;font-weight:900;text-align:center;color:#a82b70;line-height:1.2;transition:.2s}
+.timer.danger{font-size:62px;color:#e32648;animation:pulse .35s infinite alternate}
+@keyframes pulse{to{transform:scale(1.08);text-shadow:0 0 18px #ff8b9d}}
+.track{height:12px;border-radius:20px;background:#f9d7e8;overflow:hidden;margin-top:8px}
+.fill{height:100%;width:100%;background:linear-gradient(90deg,#f5a0c7,#c63882);transition:width .25s linear}
+.question{font-size:clamp(22px,4vw,30px);font-weight:900;text-align:center;margin:20px 0 24px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.answer{background:white;border:2px solid #f1bad3;color:#70244d;min-height:62px;font-size:18px}
+.answer.correct{background:#e4ffef;border-color:#48bd7d;color:#176b3b}
+.answer.wrong{background:#fff0f0;border-color:#ef7373;color:#a12626}
+.answer:disabled{cursor:default;transform:none}
+.feedback{text-align:center;font-weight:800;min-height:34px;margin:12px 0;color:#9c2d69}
+.character-area{display:flex;justify-content:center;align-items:center;gap:12px;margin:12px auto 4px;min-height:120px}
+.mascot{font-size:76px;display:inline-block;filter:drop-shadow(0 7px 5px #8b315033);animation:bob 1.8s ease-in-out infinite}
+.mascot.happy{animation:cheer .5s ease-in-out 3}
+.mascot.sad{animation:sad .4s ease-in-out 2}
+@keyframes bob{50%{transform:translateY(-9px) rotate(3deg)}}
+@keyframes cheer{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-24px) rotate(15deg) scale(1.15)}}
+@keyframes sad{0%,100%{transform:rotate(0)}25%{transform:rotate(-12deg)}75%{transform:rotate(12deg)}}
+.speech{background:#fff0f7;border:1px solid #f5b9d4;border-radius:18px;padding:10px 14px;font-weight:700;max-width:230px}
+.coinbar{display:flex;justify-content:center;align-items:center;gap:8px;margin:12px 0;color:#8a5a00;font-weight:900}
+.coin{font-size:27px;display:inline-block;animation:coinpop .5s}
+@keyframes coinpop{50%{transform:scale(1.6) rotate(15deg)}}
+.hidden{display:none!important}
+.center{text-align:center}
+.small{font-size:13px;color:#98627e}
+.chest-wrap{margin:12px auto 0;display:flex;justify-content:center;align-items:center;gap:10px;flex-wrap:wrap}
+.chest{font-size:76px;display:inline-block;filter:drop-shadow(0 8px 5px #9a6a1b44);transition:.5s}
+.chest.open{animation:openChest .9s forwards}
+@keyframes openChest{0%{transform:scale(1)}35%{transform:rotate(-12deg) scale(1.15)}70%{transform:rotate(12deg) scale(1.2)}100%{transform:scale(1.05)}}
+.result-score{font-size:clamp(42px,8vw,72px);font-weight:900;color:#b72e77;line-height:1.2}
+.medal{font-size:76px;animation:medal .9s ease-in-out infinite alternate}
+@keyframes medal{to{transform:translateY(-9px) rotate(7deg)}}
+.confetti{position:fixed;top:-20px;width:10px;height:16px;z-index:20;animation:fall linear forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(110vh) rotate(720deg);opacity:.8}}
+.sparkle{color:#e4a600;font-size:24px;animation:twinkle .7s infinite alternate}
+@keyframes twinkle{to{opacity:.35;transform:scale(.7)}}
+@media(max-width:560px){.answers{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}.wrap{padding:8px}.panel{padding:18px}} </style> </head><body><div class="wrap"><section id="intro" class="panel center"><div class="character-area"><span class="mascot">🦊</span><div class="speech">سلام! آماده‌ای رکورد بزنی؟ ✨</div></div><div class="sub">ENGLISH CHALLENGE</div><h1>Countable & Uncountable</h1><p>۱۵ سؤال هیجان‌انگیز درباره اسم‌های قابل‌شمارش و غیرقابل‌شمارش!</p><div class="stats"><div class="stat"><strong>۱۵</strong>سؤال</div><div class="stat"><strong>۱۵ ثانیه</strong>برای هر سؤال</div><div class="stat"><strong>۱۵۰</strong>امتیاز کامل</div></div><p class="sub">هر جواب درست = ۱۰ امتیاز + یک سکه طلایی 🪙</p><button class="primary" onclick="startGame()">شروع مسابقه 🚀</button><p class="small">تهیه‌کننده: ملیسا باقرجیران<br>دبیر راهنما: سرکار خانم بیگلری<br>مدرسه: مطهره شاهد منطقه ۱۶</p></section><section id="game" class="panel hidden"><div class="topline"><span class="pill" id="progress">سؤال ۱ از ۱۵</span><span class="pill">🪙 <span id="coins">۰</span> سکه</span><span class="pill">امتیاز: <span id="score">۰</span></span><button class="secondary" id="musicBtn" onclick="toggleMusic()">🔊 موسیقی مسابقه: روشن</button></div><div class="stats"><div class="stat"><strong id="qnum">۱/۱۵</strong>مرحله</div><div class="stat"><strong id="streak">۰</strong>پشت سر هم</div><div class="stat"><strong id="best">۰</strong>بهترین کمبو</div></div><div class="character-area"><span id="mascot" class="mascot">🦊</span><div id="speech" class="speech">تمرکز کن! تو می‌تونی! 💗</div></div><div class="timerbox"><div id="timer" class="timer">۱۵</div><div class="track"><div id="fill" class="fill"></div></div></div><div id="question" class="question"></div><div id="answers" class="answers"></div><div id="feedback" class="feedback"></div><div class="coinbar">صندوقچه‌ی سکه‌ها: <span id="coinmini">🪙 ۰</span></div></section><section id="result" class="panel center hidden"><div class="sub">MISSION COMPLETE</div><h1>مسابقه تموم شد!</h1><div class="medal" id="medal">🏆</div><div id="rank" class="sub">قهرمان گرامر!</div><div class="result-score"><span id="finalScore">۰</span><span style="font-size:25px"> / ۱۵۰</span></div><p id="finalMessage"></p><div class="chest-wrap"><span id="finalChest" class="chest">🧰</span><span class="sparkle">✦ ✧ ✦</span></div><h2>صندوقچه‌ی جایزه باز شد!</h2><div class="coinbar"><span style="font-size:32px">🪙</span><span id="finalCoins">۰</span> سکه جمع کردی!</div><p id="accuracy"></p><button class="primary" onclick="location.reload()">بازی دوباره 🔁</button></section></div> <script> const questions=[
+ {q:"Which word is countable?",a:["apple","water"],c:0,e:"Apple قابل‌شمارش است: one apple, two apples."},
+ {q:"Which word is uncountable?",a:["chair","rice"],c:1,e:"Rice غیرقابل‌شمارش است؛ معمولاً نمی‌گوییم rices."},
+ {q:"There are three ____ on the table.",a:["book","books"],c:1,e:"بعد از three اسم قابل‌شمارش جمع می‌آید: books."},
+ {q:"I need some ____ for my tea.",a:["sugar","sugars"],c:0,e:"Sugar غیرقابل‌شمارش است و با some می‌آید."},
+ {q:"Which one is countable?",a:["information","bottle"],c:1,e:"Bottle قابل‌شمارش است: a bottle, two bottles."},
+ {q:"How ____ milk do you want?",a:["many","much"],c:1,e:"برای اسم غیرقابل‌شمارش از how much استفاده می‌کنیم."},
+ {q:"How ____ oranges are there?",a:["many","much"],c:0,e:"Oranges جمع قابل‌شمارش است؛ پس how many."},
+ {q:"Which word is uncountable?",a:["advice","pencil"],c:0,e:"Advice غیرقابل‌شمارش است؛ a piece of advice."},
+ {q:"She bought two ____ of bread.",a:["loaf","loaves"],c:1,e:"Loaf قابل‌شمارش است و جمع آن loaves می‌شود."},
+ {q:"We don't have ____ time.",a:["many","much"],c:1,e:"Time در این جمله غیرقابل‌شمارش است؛ much time."},
+ {q:"Which word is countable?",a:["furniture","table"],c:1,e:"Table قابل‌شمارش است؛ furniture غیرقابل‌شمارش."},
+ {q:"There isn't ____ juice left.",a:["many","much"],c:1,e:"Juice غیرقابل‌شمارش است؛ much juice."},
+ {q:"I have a few ____ in my bag.",a:["coins","money"],c:0,e:"Coins قابل‌شمارش و جمع است؛ money غیرقابل‌شمارش."},
+ {q:"Which phrase is correct?",a:["an advice","a piece of advice"],c:1,e:"Advice غیرقابل‌شمارش است؛ می‌گوییم a piece of advice."},
+ {q:"There are too ____ people here.",a:["much","many"],c:1,e:"People اسم جمع قابل‌شمارش است؛ too many people."}
+];
+let index=0,score=0,coins=0,streak=0,best=0,time=15,interval=null,locked=false,penaltyDone=false;
+const fa=n=>String(n).replace(/\d/g,d=>"۰۱۲۳۴۵۶۷۸۹"[d]);
+function startGame(){document.getElementById('intro').classList.add('hidden');document.getElementById('game').classList.remove('hidden');index=0;score=0;coins=0;streak=0;best=0;if(musicOn)startMusic();showQuestion()}
+function showQuestion(){
+ if(index>=questions.length){finish();return}
+ locked=false;penaltyDone=false;time=15;
+ const q=questions[index];
+ document.getElementById('progress').textContent=`سؤال ${fa(index+1)} از ۱۵`;
+ document.getElementById('qnum').textContent=`${fa(index+1)}/۱۵`;
+ document.getElementById('question').textContent=q.q;
+ document.getElementById('feedback').textContent='';
+ document.getElementById('mascot').textContent='🦊';
+ document.getElementById('mascot').className='mascot';
+ document.getElementById('speech').textContent='با دقت انتخاب کن! 💗';
+ const a=document.getElementById('answers');a.innerHTML='';
+ q.a.forEach((v,i)=>{let b=document.createElement('button');b.className='answer';b.textContent=v;b.onclick=()=>answer(i);a.appendChild(b)});
+ updateStats();updateTimer();
+ clearInterval(interval);interval=setInterval(tick,1000);
+}
+function updateStats(){document.getElementById('score').textContent=fa(score);document.getElementById('coins').textContent=fa(coins);document.getElementById('coinmini').textContent='🪙 '+fa(coins);document.getElementById('streak').textContent=fa(streak);document.getElementById('best').textContent=fa(best)}
+function updateTimer(){let t=document.getElementById('timer');t.textContent=fa(time);t.classList.toggle('danger',time<=3);document.getElementById('fill').style.width=(time/15*100)+'%'}
+function tick(){if(locked)return;time--;if(time<=3&&time>0){alarmBeep(time)}if(time<=2&&!penaltyDone){score=Math.max(0,score-5);penaltyDone=true;updateStats()}updateTimer();if(time<=0){answer(-1)}}
+function answer(choice){
+ if(locked)return;locked=true;clearInterval(interval);
+ const q=questions[index],buttons=[...document.querySelectorAll('.answer')];
+ buttons.forEach((b,i)=>{b.disabled=true;if(i===q.c)b.classList.add('correct');else if(i===choice)b.classList.add('wrong')});
+ const m=document.getElementById('mascot'),s=document.getElementById('speech'),f=document.getElementById('feedback');
+ if(choice===q.c){score+=10;coins+=1;streak++;best=Math.max(best,streak);m.textContent='🦊';m.className='mascot happy';s.textContent=['آفرین! عالی بود! 🌟','درست گفتی! ادامه بده!','چه سریع و دقیق!'][Math.floor(Math.random()*3)];f.textContent='درست بود! +۱۰ امتیاز و +۱ سکه 🪙';f.style.color='#23834e';}
+ else{streak=0;m.textContent='🥺';m.className='mascot sad';s.textContent='اشکالی نداره، از این یکی یاد می‌گیریم!';f.textContent=(choice===-1?'زمان تموم شد! ':'جواب درست مشخص شد! ')+q.e;f.style.color='#b52e55';}
+ updateStats();setTimeout(()=>{index++;showQuestion()},2100);
+}
+function finish(){
+ clearInterval(interval);stopMusic();document.getElementById('game').classList.add('hidden');document.getElementById('result').classList.remove('hidden');
+ document.getElementById('finalScore').textContent=fa(score);document.getElementById('finalCoins').textContent=fa(coins);
+ let rank,medal,msg;if(score>=130){rank='افسانه‌ی گرامر!';medal='🏆';msg='فوق‌العاده بود! تو واقعاً درخشیدی!';}else if(score>=100){rank='قهرمان نقره‌ای!';medal='🥇';msg='عملکردت عالی بود؛ فقط کمی تمرین بیشتر!';}else if(score>=70){rank='ستاره‌ی در حال پیشرفت!';medal='🥈';msg='خوب پیش رفتی؛ با مرور توضیحات بهتر هم می‌شی.';}else{rank='ماجراجوی پرتلاش!';medal='🥉';msg='هر اشتباه یه فرصت یادگیریه؛ دوباره امتحان کن!';}
+ document.getElementById('rank').textContent=rank;document.getElementById('medal').textContent=medal;document.getElementById('finalMessage').textContent=msg;
+ document.getElementById('accuracy').textContent='درصد امتیاز: '+fa(Math.round(score/150*100))+'٪';
+ const chest=document.getElementById('finalChest');chest.textContent='🎁';chest.classList.add('open');confetti();
+}
+
+// موسیقی مسابقه‌ای الکترونیکِ ساخته‌شده با صدای مرورگر (بدون فایل آهنگ خارجی)
+let audioCtx=null,musicOn=true,musicTimer=null,beat=0;
+function getAudio(){if(!audioCtx){audioCtx=new (window.AudioContext||window.webkitAudioContext)();}if(audioCtx.state==='suspended')audioCtx.resume();return audioCtx;}
+function tone(freq,duration,type='square',volume=.035,when=0){
+ const c=getAudio(),o=c.createOscillator(),g=c.createGain();
+ o.type=type;o.frequency.setValueAtTime(freq,c.currentTime+when);
+ g.gain.setValueAtTime(.0001,c.currentTime+when);
+ g.gain.exponentialRampToValueAtTime(volume,c.currentTime+when+.012);
+ g.gain.exponentialRampToValueAtTime(.0001,c.currentTime+when+duration);
+ o.connect(g);g.connect(c.destination);o.start(c.currentTime+when);o.stop(c.currentTime+when+duration+.03);
+}
+function kick(when=0){tone(95,.13,'sine',.12,when);tone(48,.16,'triangle',.06,when+.015);}
+function startMusic(){
+ if(!musicOn||musicTimer)return;
+ getAudio();beat=0;
+ const pattern=[110,110,146.83,164.81,110,110,196,164.81];
+ musicTimer=setInterval(()=>{
+   if(!musicOn)return;
+   const n=beat%8;
+   kick();
+   if(n%2===0)tone(pattern[n],.19,'sawtooth',.025);
+   tone(n%4===0?880:660,.045,'square',.012,.08);
+   if(n===3||n===7)tone(440,.07,'triangle',.018,.16);
+   beat++;
+ },260);
+}
+function stopMusic(){if(musicTimer){clearInterval(musicTimer);musicTimer=null;}}
+function toggleMusic(){
+ musicOn=!musicOn;
+ document.getElementById('musicBtn').textContent=musicOn?'🔊 موسیقی مسابقه: روشن':'🔇 موسیقی مسابقه: خاموش';
+ if(musicOn)startMusic();else stopMusic();
+}
+function alarmBeep(t){
+ // سه هشدار واضح در ۳، ۲ و ۱ ثانیه آخر
+ const f=t===3?660:t===2?880:1100;
+ tone(f,.22,'square',.085);
+ if(t===1){tone(1450,.32,'sawtooth',.06,.24);}
+}
+
+function confetti(){const colors=['#f04f9b','#ffc83d','#8f6be8','#57c9a5','#ff875f'];for(let i=0;i<100;i++){let c=document.createElement('i');c.className='confetti';c.style.left=Math.random()*100+'vw';c.style.background=colors[i%colors.length];c.style.animationDuration=(2+Math.random()*3)+'s';c.style.animationDelay=(Math.random()*.8)+'s';c.style.borderRadius=Math.random()>.5?'50%':'2px';document.body.appendChild(c);setTimeout(()=>c.remove(),6000)}} </script> </body></html>
